@@ -1,13 +1,6 @@
-# 🎤 SongHub Android
+# 🎤 VanlynOkeY Android
 
-[![Android Version](https://img.shields.io/badge/Android-6.0%20%20to%2017+-green.svg)](https://developer.android.com/)
-[![License](https://img.shields.io/badge/License-100%25%20Free-blue.svg)](#)
-[![Offline](https://img.shields.io/badge/Offline-100%25-orange.svg)](#)
-[![Platform](https://img.shields.io/badge/Platform-Phone%20%7C%20Tablet%20%7C%20Android%20TV-purple.svg)](#)
-
-<img width="2302" height="668" alt="image" src="https://github.com/user-attachments/assets/3287e6dc-7a43-4e66-baeb-8be9009ece25" />
-
-> **SongHub Android** is a lightweight, hybrid-type Karaoke Interface built for Phones, Tablets, and Android/Google TV devices. Designed to be fast, distraction-free, and 100% offline-capable.
+> **VanlynOkeY Android** is a lightweight, hybrid-type Karaoke Interface built for Phones, Tablets, and Android/Google TV devices. Designed to be fast, distraction-free, and 100% offline-capable.
 
 ---
 
@@ -42,7 +35,7 @@
 Create a folder named `SongHub` in your Internal Storage, SD Card or USB flash drive:
 
 ```text
-SongHub/
+Vanlynokey/
 ├── songs/       # Place your song files here (.mid, .kar, .mp3)
 ├── sound/       # Place your Soundfont files (.sf2) here
 ├── videos/      # Place your video files for the media player here (.mp4, .avi, .mkv)
@@ -81,7 +74,7 @@ SongHub/
 Gawa ng folder na pinangalanang `SongHub` sa iyong Internal Storage, SD Card o USB Flash Drive:
 
 ```text
-SongHub/
+Vanlynokey/
 ├── songs/       # Dito ilagay ang mga kanta (.mid, .kar, .mp3)
 ├── sound/       # Dito ilagay ang mga Soundfont (.sf2)
 ├── videos/      # Dito ilagay ang mga video file para sa media player (.mp4, .avi, .mkv)
@@ -96,4 +89,4 @@ SongHub/
 ---
 
 ## 📄 License
-SongHub Android is **100% Free** for personal use. Songs in your personal files and the prebuilts are duly licensed by music publishers and MIDI programmers.
+Vanlynokey Android is **100% Free** for personal use. Songs in your personal files and the prebuilts are duly licensed by music publishers and MIDI programmers.
