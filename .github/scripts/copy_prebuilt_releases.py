@@ -23,6 +23,11 @@ def api(path, *args):
     return json.loads(gh("api", path, *args))
 
 
+def list_releases(target):
+    pages = api(f"repos/{target}/releases?per_page=100", "--paginate", "--slurp")
+    return {release["tag_name"]: release for page in pages for release in page}
+
+
 def valid_assets(release):
     assets = {}
     for asset in release["assets"]:
@@ -90,7 +95,11 @@ def copy_release(tag, target, commit, existing):
             gh("release", "upload", tag, str(path), "--repo", target)
             path.unlink()
 
-    result = api(f"repos/{target}/releases/tags/{tag}")
+    # The tag endpoint only returns published releases, so look up our draft
+    # in the authenticated release listing before verifying its assets.
+    result = list_releases(target).get(tag)
+    if not result or not result["draft"] or MARKER not in (result.get("body") or ""):
+        raise ValueError(f"Workflow draft {tag} was not found")
     actual = {asset["name"]: asset for asset in result["assets"]}
     if actual.keys() != expected.keys() or any(
         not matching(actual[name], asset) for name, asset in expected.items()
@@ -104,8 +113,7 @@ def main():
     target = os.environ["TARGET_REPOSITORY"]
     if target.lower() != "eddielynganda/vanlynokey-android":
         raise ValueError("Unexpected target repository")
-    pages = api(f"repos/{target}/releases?per_page=100", "--paginate", "--slurp")
-    existing = {release["tag_name"]: release for page in pages for release in page}
+    existing = list_releases(target)
     for tag in TAGS:
         copy_release(tag, target, os.environ["TARGET_COMMIT"], existing)
 
